@@ -1,5 +1,9 @@
 # Changelog „Auhof Schulseiten“
 
+## 1.12.0 – 03.12.2026
+- **Tabellen-Blöcke am Handy** (neu: `includes/tabellen.php`, `assets/tabellen.css`): Neue Tabellen-Blöcke haben in WordPress „Feste Breite der Tabellenzellen“ eingeschaltet – alle Spalten sind gleich breit. Auf schmalen Bildschirmen wurden dadurch lange Wörter mitten im Wort getrennt (z. B. „Schulveranstaltun|g“, „französischsprachig|en“). Bis 781 px Breite richtet sich die Spaltenbreite jetzt nach dem Inhalt (`table-layout: auto`), sehr lange Wörter dürfen mit Trennstrich umbrechen (`hyphens: auto`). Am Computer bleibt die eingestellte feste Breite.
+  - Der Stil hängt am Tabellen-Block (`wp_enqueue_block_style`) und wird nur auf Seiten mit Tabelle geladen.
+
 ## 1.11.0 – 24.11.2026
 - **Updates nur noch aus GitHub** (`includes/class-auhof-updater.php`, Plugin-Kopf): `Update URI: https://github.com/Europagymnasium-Auhof-Linz/auhof-wordpress-plugin`, einzige Quelle ist das GitHub-Repository. Codeberg wird nicht mehr gefragt; die Klasse nimmt keinen anderen Server als `github.com` an, auch wenn einer eingetragen würde.
   - Eigener Zwischenspeicher (`auhof_update_github_…`): Ergebnisse der Übergangsversion 1.10.0 (die auch Codeberg kannte) gelten nicht weiter.

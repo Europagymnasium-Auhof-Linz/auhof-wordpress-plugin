@@ -1,0 +1,13 @@
+/* Tabellen-Blöcke am Handy (Auhof Schulseiten, includes/tabellen.php).
+   „Feste Breite der Tabellenzellen“ macht alle Spalten gleich breit; auf schmalen Bildschirmen
+   trennt das lange Wörter mitten im Wort. Bis 781 px (dort stapelt WordPress auch Spalten-Blöcke)
+   richtet sich die Spaltenbreite nach dem Inhalt; sehr lange Wörter dürfen mit Trennstrich umbrechen. */
+@media (max-width: 781px) {
+	.wp-block-table table.has-fixed-layout {
+		table-layout: auto;
+	}
+
+	.wp-block-table :is(td, th) {
+		hyphens: auto;
+	}
+}

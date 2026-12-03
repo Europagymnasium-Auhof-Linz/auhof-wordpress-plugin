@@ -4,7 +4,7 @@ WordPress-Plugin der Website des Europagymnasiums Auhof (Linz): Personen, Organi
 
 - **Lizenz:** GPL-2.0-or-later (siehe `LICENSE`)
 - **Voraussetzungen:** WordPress 6.3+, PHP 7.4+. Für die Terminvorschau zusätzlich das Plugin „Sintoora Kalender“ (eigenes Repository).
-- **Versionen:** Jede Version ist ein Commit mit Tag (`v1.0.0` … `v1.11.0`), die Änderungen stehen in `CHANGELOG.md`.
+- **Versionen:** Jede Version ist ein Commit mit Tag (`v1.0.0` … `v1.12.0`), die Änderungen stehen in `CHANGELOG.md`.
 
 ## Updates auf den Websites
 
@@ -21,10 +21,10 @@ Ab Version 1.11.0 holt sich WordPress neue Versionen **nur noch aus diesem GitHu
 Das Repository ist der Plugin-Ordner selbst. Für WordPress braucht es eine ZIP-Datei, in der der Ordner `auhof-schulseiten/` liegt:
 
 ```
-git archive --format=zip --prefix=auhof-schulseiten/ -o auhof-schulseiten-1.11.0.zip v1.11.0
+git archive --format=zip --prefix=auhof-schulseiten/ -o auhof-schulseiten-1.12.0.zip v1.12.0
 ```
 
-Dann in WordPress unter Plugins → Installieren → Plugin hochladen. `README.md`, `CHANGELOG.md`, `ENTWICKLUNG.md`, `tests/` und die Git-Dateien sind über `.gitattributes` vom Archiv ausgenommen und landen nicht auf dem Webserver. Auch „Code → Download ZIP“ bzw. das Archiv eines Tags auf GitHub liefert so ein Archiv; dort heißt der Ordner aber `auhof-wordpress-plugin-1.11.0` (Repository-Name und Version) und muss vor dem Hochladen in `auhof-schulseiten` umbenannt werden.
+Dann in WordPress unter Plugins → Installieren → Plugin hochladen. `README.md`, `CHANGELOG.md`, `ENTWICKLUNG.md`, `tests/` und die Git-Dateien sind über `.gitattributes` vom Archiv ausgenommen und landen nicht auf dem Webserver. Auch „Code → Download ZIP“ bzw. das Archiv eines Tags auf GitHub liefert so ein Archiv; dort heißt der Ordner aber `auhof-wordpress-plugin-1.12.0` (Repository-Name und Version) und muss vor dem Hochladen in `auhof-schulseiten` umbenannt werden.
 
 ## Tests (`tests/`)
 
@@ -45,7 +45,7 @@ wp --allow-root --exec='define("WP_ADMIN",true);' eval-file tests/schulseiten-si
 
 # Plugin „Auhof Schulseiten“
 
-**Aktuelle Version:** 1.11.0. Was sich geändert hat, steht in `CHANGELOG.md`.
+**Aktuelle Version:** 1.12.0. Was sich geändert hat, steht in `CHANGELOG.md`.
 
 ## Aufgabe
 Mit diesem Plugin pflegt die Schule ohne HTML-Kenntnisse im Backend:
@@ -76,6 +76,7 @@ Zusätzlich zeigt es eine **Terminvorschau** aus Sintoora und hält **Bilder** s
 | `includes/class-auhof-updater.php` | **Ab 1.11.0 nur GitHub:** `Update URI: https://github.com/Europagymnasium-Auhof-Linz/auhof-wordpress-plugin`, die Klasse nimmt nur `github.com` an (Codeberg-Zweig entfernt), eigener Zwischenspeicher `auhof_update_github_…`. Geschichte: 1.8.0–1.9.0 nur Codeberg (`class-auhof-codeberg-updater.php`), 1.10.0 Übergang GitHub + Codeberg, wie folgt beschrieben: Das Plugin trägt im Kopf `Update URI: https://codeberg.org/…` (Übergang; nach dem Umzug `https://github.com/…`). WordPress fragt deshalb nie wordpress.org (Schutz vor gleichnamigen Fremd-Plugins), sondern ruft `update_plugins_<server>` auf; die Klasse hängt sich für jeden eingetragenen Server ein. Sie liest die Tags aller Quellen (`vX.Y.Z`; GitHub über `api.github.com/repos/…/tags`, Codeberg über `/api/v1/repos/…/tags`), nimmt die höchste gültige Version (bei Gleichstand die zuerst eingetragene Quelle = GitHub) und bietet deren Tag-Archiv an (GitHub: `/archive/refs/tags/vX.Y.Z.zip`, Ordner `repo-X.Y.Z`; Codeberg: `/archive/vX.Y.Z.zip`, Ordner `repo`). Beim Installieren benennt sie den Ordner in den Plugin-Ordner um, prüft vorher die Hauptdatei und aktiviert das Plugin bei einem Abbruch wieder so wie vorher. Weiterleitungen nur innerhalb desselben Servers (GitHub: `api.github.com`), höchstens drei. Fällt eine Quelle aus (GitHub: 60 Anfragen/Stunde je Server ohne Anmeldung), zählt die andere; Zwischenspeicher 6 h, nach einem Ausfall 1 h. „Erneut prüfen“ leert ihn. **Umzug abschließen:** im Plugin-Kopf `Update URI` auf GitHub setzen und beim `new Auhof_Updater( … )` nur noch `github.com` eintragen. Die Klasse steckt in beiden Plugins (eigener Name), Änderungen in beiden nachziehen. Test: `tests/plugin-update-test.php` (bildet GitHub und Codeberg nach, 100 Prüfungen für beide Plugins). |
 | `includes/termine.php` | Shortcode `[auhof_termine anzahl="5"]`: nächste Termine der Terminart „Allgemein (Homepage)“ aus dem Sintoora-Plugin, ohne Ferien, Feiertage und schulautonome Tage |
 | `includes/beliebteste.php`, `assets/beliebteste.css` | Beitragsseite: Umschalter „Neueste | Beliebteste“ unter der Überschrift (Kadence-Hook `kadence_archive_after_entry_header`). „Beliebteste“ = dieselbe Seite unter `…/beliebteste/` (eigene Rewrite-Regel, `pre_get_posts` mit `post__in` aus `wp_ulike_get_popular_items_ids()`), Likes des laufenden Schuljahres (ab 1. 9.; unter 3 Beiträgen zählt das vorige Schuljahr mit), nur Beiträge mit Likes, höchstens 100. Ohne WP ULike kein Umschalter, `…/beliebteste/` leitet auf die Beitragsseite um. Nicht zwischengespeichert (`DONOTCACHEPAGE`), `noindex`. Test: `tests/beliebteste-test.php` |
+| `includes/tabellen.php`, `assets/tabellen.css` | Tabellen-Blöcke am Handy (bis 781 px): Spaltenbreite nach Inhalt statt „Feste Breite der Tabellenzellen“, lange Wörter mit Trennstrich; Stil hängt am Block `core/table` (`wp_enqueue_block_style`) |
 | `includes/diashow.php` | Option `auhof_diashow`, Shortcode `[auhof_diashow]`, optimierte WebP-Fassungen in `uploads/auhof-diashow/`, WP-Cron `auhof_diashow_erzeugen` |
 | `includes/diashow-admin.php` | Backend-Seite „Diashow“ (Mediathek-Auswahl, Reihenfolge, Ausschnitt, Dauer, Breite, Höhe, Format) |
 | `includes/bilder.php` | EXIF/XMP/IPTC verlustfrei aus verkleinerten Fassungen entfernen; JPEG-Zwischengrößen als WebP; Hintergrundaufgabe `auhof_bilder_bestand` (Bestand bereinigen, fehlende Zwischengrößen der Beitragsbilder erzeugen) |
