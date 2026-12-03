@@ -21,6 +21,9 @@ const AUHOF_DIASHOW_HANDY_BIS = 600;
 /** Bei ganzer Bildschirmbreite höchstens so breit (sehr breite Bildschirme); muss zu assets/diashow.css passen. */
 const AUHOF_DIASHOW_MAX_BREITE = 1920;
 
+/** Ab dieser Fensterbreite steht die Diashow bei „Breite des Inhalts“ auf 1200 px (darunter randlos); muss zu assets/diashow.css passen. */
+const AUHOF_DIASHOW_INHALT_AB = 1440;
+
 /**
  * Standardwerte.
  *
@@ -290,7 +293,7 @@ function auhof_diashow_shortcode( $atts ) {
 	$anzahl = count( $bilder );
 	$lagen  = auhof_diashow_ausschnitte();
 	$inhalt = 'inhalt' === $e['breite'];
-	$sizes  = $inhalt ? '(min-width: 1200px) 1200px, 100vw' : '(min-width: ' . AUHOF_DIASHOW_MAX_BREITE . 'px) ' . AUHOF_DIASHOW_MAX_BREITE . 'px, 100vw';
+	$sizes  = $inhalt ? '(min-width: ' . AUHOF_DIASHOW_INHALT_AB . 'px) 1200px, 100vw' : '(min-width: ' . AUHOF_DIASHOW_MAX_BREITE . 'px) ' . AUHOF_DIASHOW_MAX_BREITE . 'px, 100vw';
 	$folien = '';
 	foreach ( $bilder as $i => $bild ) {
 		$id      = (int) $bild['id'];

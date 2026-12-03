@@ -1,5 +1,8 @@
 # Changelog „Auhof Schulseiten“
 
+## 1.12.3 – 03.12.2026
+- **Diashow „Breite des Inhalts“ erst auf breiten Fenstern eingerückt** (`assets/diashow.css`, `includes/diashow.php`): Rückmeldung zu 1.12.2 – auf Laptops (1201–1439 px) wirkten die schmalen grauen Ränder (40 px) wie ein Fehler, und der Abstand zum Menü störte. Jetzt unter 1440 px randlos wie „ganze Bildschirmbreite“, ab 1440 px (neue Konstante `AUHOF_DIASHOW_INHALT_AB`) 1200 px breit, mittig, mit Flächenfarbe seitlich; der Abstand oberhalb (1.12.2) entfällt. `sizes` entsprechend (`(min-width: 1440px) 1200px, 100vw`). Das Child-Theme richtet Kopf, Inhalt und Fuß ab derselben Breite auf die 1200-px-Linie aus.
+
 ## 1.12.2 – 03.12.2026
 - **Diashow mit „Breite des Inhalts“ als Bühne** (`assets/diashow.css`): Die Diashow steht auf der Linie des Seiteninhalts (1200 px); links und rechts füllt die Flächenfarbe der Diashow bis zum Fensterrand (`box-shadow` mit `clip-path`, wie bei 1.12.1) und geht nahtlos in das graue Band darunter über. Sobald das Fenster breiter als der Inhalt ist (ab 1201 px), steht oberhalb des Bildes 1,5 rem Abstand in der Flächenfarbe, damit das Bild nicht am Menü klebt. Schmalere Fenster und Handy unverändert (volle Breite, kein Abstand).
   - Auf Wunsch nach Vergleich der Varianten (ganze Breite / Breite des Inhalts) bei 1440, 1920 und 2560 px; die Einstellung selbst bleibt im Backend unter „Diashow → Breite“.
