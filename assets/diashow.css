@@ -1,6 +1,15 @@
 /* Auhof Schulseiten – Diashow ([auhof_diashow]). Farben aus dem Theme, sonst Ersatzwerte. */
 .auhof-diashow { position: relative; margin: 0; background: var(--auhof-flaeche, #f3f4f6); }
 .auhof-diashow--inhalt { max-width: 1200px; margin-left: auto; margin-right: auto; }
+/* Breite des Inhalts: Fläche links und rechts bis zum Fensterrand in der Flächenfarbe (geht in das graue Band darunter über);
+   sobald das Fenster breiter als der Inhalt ist, auch ein Abstand oberhalb, damit das Bild nicht am Menü klebt. */
+.auhof-diashow--inhalt {
+	box-shadow: 0 0 0 100vmax var(--auhof-flaeche, #f3f4f6);
+	clip-path: inset(0 -100vmax);
+}
+@media (min-width: 1201px) {
+	.auhof-diashow--inhalt { padding-top: 1.5rem; }
+}
 /* Ganze Bildschirmbreite: auf sehr breiten Bildschirmen höchstens 1920 px (AUHOF_DIASHOW_MAX_BREITE), mittig.
    Die Ränder links und rechts bekommen die Flächenfarbe (Schatten, seitlich freigegeben), damit die Fläche durchgehend wirkt. */
 @media (min-width: 1921px) {

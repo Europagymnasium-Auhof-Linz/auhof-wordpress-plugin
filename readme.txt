@@ -2,7 +2,7 @@
 Requires at least: 6.3
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 1.12.1
+Stable tag: 1.12.2
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -47,6 +47,9 @@ Berechtigung: Recht „edit_others_pages“ (Redakteur, Administrator); änderba
 Beim Löschen des Plugins bleiben alle Daten erhalten (Personen, Gruppen, Option „auhof_raumplan“).
 
 == Changelog ==
+
+= 1.12.2 =
+* Diashow mit „Breite des Inhalts“: Fläche links und rechts bis zum Rand in der Flächenfarbe, auf breiten Fenstern Abstand oberhalb des Bildes.
 
 = 1.12.1 =
 * Diashow über die ganze Bildschirmbreite: auf sehr breiten Bildschirmen höchstens 1920 px breit und mittig (Ränder in der Flächenfarbe).
