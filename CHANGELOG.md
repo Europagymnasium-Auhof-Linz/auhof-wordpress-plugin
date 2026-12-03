@@ -1,5 +1,9 @@
 # Changelog „Auhof Schulseiten“
 
+## 1.12.1 – 03.12.2026
+- **Diashow auf sehr breiten Bildschirmen begrenzt** (`assets/diashow.css`, `includes/diashow.php`): Bei „ganze Bildschirmbreite“ und fester Höhe wurde die Diashow auf breiten Bildschirmen (oder stark verkleinerter Browseransicht) zu einem flachen Streifen. Ab 1921 px Fensterbreite ist sie jetzt höchstens 1920 px breit und mittig; die Ränder links und rechts haben die Flächenfarbe der Diashow (`box-shadow` mit `clip-path`), sodass die graue Fläche bis zum Rand durchgeht. Bis 1920 px unverändert.
+  - Neue Konstante `AUHOF_DIASHOW_MAX_BREITE` (1920); `sizes` der Bilder entsprechend (`(min-width: 1920px) 1920px, 100vw`), damit breite Bildschirme keine größeren Bilder als nötig laden. Einstellung „Breite des Inhalts“ unverändert (1200 px).
+
 ## 1.12.0 – 03.12.2026
 - **Tabellen-Blöcke am Handy** (neu: `includes/tabellen.php`, `assets/tabellen.css`): Neue Tabellen-Blöcke haben in WordPress „Feste Breite der Tabellenzellen“ eingeschaltet – alle Spalten sind gleich breit. Auf schmalen Bildschirmen wurden dadurch lange Wörter mitten im Wort getrennt (z. B. „Schulveranstaltun|g“, „französischsprachig|en“). Bis 781 px Breite richtet sich die Spaltenbreite jetzt nach dem Inhalt (`table-layout: auto`), sehr lange Wörter dürfen mit Trennstrich umbrechen (`hyphens: auto`). Am Computer bleibt die eingestellte feste Breite.
   - Der Stil hängt am Tabellen-Block (`wp_enqueue_block_style`) und wird nur auf Seiten mit Tabelle geladen.
